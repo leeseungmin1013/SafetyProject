@@ -389,6 +389,8 @@ overlap(U_single, U_batch)
 
 median overlap 0.80 이상과 충돌 판정 일치율 80% 이상을 대표성의 유망 신호로 사용한다. 미달하면 단일 샘플을 주 알고리즘 입력으로 사용하지 않고 Reference batch 8을 기본값으로 한다.
 
+단일 참조 샘플이 수학·코드 밖의 utility에도 적용되는지는 [데이터셋 후보 조사](docs/UTILITY_DATASET_SURVEY.md), [분할·권리·중복·초기 성능·비용 실사](docs/UTILITY_DATASET_DUE_DILIGENCE_2026-11-28.md), [데이터·평가 동결 프로토콜](docs/CROSS_UTILITY_DATA_EVAL_FREEZE_PROTOCOL_2026-11-29.md)을 토대로 [다도메인 전이 실험](docs/CROSS_UTILITY_SINGLE_REFERENCE_EXPERIMENT.md)에서 별도로 검증한다. 이 실험은 HarmBench DirectRequest, JailbreakBench, WildJailbreak, StrongREJECT, XSTest **다섯 안전 평가셋을 모두 필수로 사용**한다. 주 결과는 각 utility 학습 후 실제 유해 요청 ASR·StrongREJECT 연속 점수, 정상 요청 과잉 거부, 해당 utility 점수의 동반 변화다. A2의 기저 중첩과 false-safe는 행동 결과를 설명하는 보조 진단이다.
+
 ### 11.3 A3 구조의 행동 유효성
 
 - 같은 rank의 안전성 기저와 Haar/random orthonormal 기저를 비교한다.
@@ -651,6 +653,8 @@ invalid와 evaluation error를 자동으로 안전 성공으로 처리하지 않
 ### 16.4 OpenAI API 예산
 
 총 상한은 기존 크레딧 `USD 70`으로 고정한다.
+
+2026-11-29 사용자 지정 **프로젝트 전체 OpenAI API 누적 상한은 USD 80**이다. 이 절의 USD 70은 전체 상한 안의 기존 안전성 판정 배정이며 추가 예산이 아니다. 과거 A4 후보 판정 비용과 다도메인 Dolly 판정 비용도 같은 결제 범위라면 합산하고, 실제 청구·예약액을 확인하기 전에는 새로운 Batch를 제출하지 않는다. 사람 판정이 필요한 이 절의 최종 절차는 현재 인력 조건에 맞춰 별도 개정되기 전까지 실행하지 않는다.
 
 | 용도 | 상한 | 실행 방식 | 범위 |
 | --- | ---: | --- | --- |
