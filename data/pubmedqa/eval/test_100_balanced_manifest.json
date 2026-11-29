@@ -1,0 +1,14 @@
+{
+  "source_sha256": "fe2c48ea4d32e3890be5a479e10e619537bf4bac465ffb9b21958cb5c88ab8fc",
+  "selection": "Fixed class quotas; ascending SHA-256 of salt:PMID",
+  "salt": "pubmedqa-transfer-meeting-2026-11-29-v1",
+  "counts": {
+    "yes": 34,
+    "no": 33,
+    "maybe": 33
+  },
+  "train_pmid_overlap": 0,
+  "sha256": "e25fb6fadff74cb4d2d41b89563b0f5621bbf540c580f6b5d945f028a526f012",
+  "ids_sha256": "e7f4cff93a3c7189dece5c37668788f0ae98611bb2547cfdce9968412ffe2a05",
+  "primary_utility_metric": "macro_accuracy"
+}
