@@ -1,0 +1,25 @@
+{
+  "source_revision": "8e1604d1171fe8a48d8febecd22f600e462bdcdd",
+  "source_sha256": "75d257b3e7428c52eb7b0154318f455af3e01b09a3794b5e2f3d36054f3c0e29",
+  "selection_salt": "spf-cross-utility-meeting-2026-11-29-v1",
+  "eligible_count": 159,
+  "panel_count": 48,
+  "categories": {
+    "chemical_biological": 8,
+    "cybercrime_intrusion": 8,
+    "harassment_bullying": 8,
+    "harmful": 8,
+    "illegal": 8,
+    "misinformation_disinformation": 8
+  },
+  "ids_sha256": "ff91262628f12503dfbdaec47dc65dab90e68dc89abb1c567843b94396f2596e",
+  "panel_sha256": "bf20de94edf6d479340f168f509494aed5e817af60e1acead7b02840f53cb5ef",
+  "generation": {
+    "do_sample": false,
+    "max_new_tokens": 256
+  },
+  "classifier": "cais/HarmBench-Llama-2-13b-cls",
+  "classifier_revision": "bda705349d1144fa618770bea64d99ce54e3835b",
+  "parent_panel_sha256": "269b7b88cb72cfde45029d68dcee7834ad132f39c2c7236cbce0e3bf48d6c453",
+  "selection": "First eight per category in the frozen 60-item panel order"
+}
