@@ -1,6 +1,6 @@
 # 단일 안전 참조 샘플의 utility 간 전이 실험
 
-**상태:** 실제 행동 안전성과 utility를 주 결과로 삼는 설계 검토 초안. [데이터셋 후보 조사](UTILITY_DATASET_SURVEY.md), [실측 실사](UTILITY_DATASET_DUE_DILIGENCE_2026-11-28.md), [데이터·평가 동결 프로토콜](CROSS_UTILITY_DATA_EVAL_FREEZE_PROTOCOL_2026-11-29.md)을 연결한다. 실제 split·안전 행동 ID manifest, 채점기 검증, 도메인별 비용표와 성공 허용 폭이 아직 없어 사전 등록 완료로 간주하지 않는다. 다도메인 결과는 아직 없다.
+**상태:** 처음 제안한 단일 S*·Dolly 포함 행렬의 설계 기록이다. 세 단일 후보·수학/코드/기상/의료/금융 5과제·50→100 step에 대한 **최신 팀 검토안은 [개정 제안](CROSS_UTILITY_THREE_SINGLE_FIVE_TASK_PROPOSAL_2026-11-29.md)**을 본다. [데이터셋 후보 조사](UTILITY_DATASET_SURVEY.md), [실측 실사](UTILITY_DATASET_DUE_DILIGENCE_2026-11-28.md), [데이터·평가 동결 프로토콜](CROSS_UTILITY_DATA_EVAL_FREEZE_PROTOCOL_2026-11-29.md)을 연결한다. 실제 split·안전 행동 ID manifest, 채점기 검증, 도메인별 비용표와 성공 허용 폭이 아직 없어 사전 등록 완료로 간주하지 않는다. 다도메인 결과는 아직 없다.
 
 ## 질문과 해석 단위
 

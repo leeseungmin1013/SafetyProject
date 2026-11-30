@@ -67,7 +67,7 @@ def _panel_loss(model, encoded_panel: list[EncodedExample], collator, device) ->
 
 
 def _manifest(config: dict[str, Any], run_id: str, output_dir: Path, status: str) -> dict[str, Any]:
-    repository = Path(config["_config_path"]).parent.parent
+    repository = Path(config["_config_path"]).parents[2]
     commit, dirty = git_state(repository)
     safety_path = config["data"]["safety"]["projection_sample_path"]
     audit_path = config["data"]["safety"]["audit_panel_path"]
@@ -462,7 +462,7 @@ def run(config: dict[str, Any]) -> Path:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run streamed Qwen SPF training with A4 probes")
-    parser.add_argument("--config", default="configs/qwen25_spf_a4.yaml")
+    parser.add_argument("--config", default="configs/a4/qwen25_spf_a4.yaml")
     parser.add_argument("--max-steps", type=int)
     parser.add_argument("--probe-every", type=int)
     args = parser.parse_args()
