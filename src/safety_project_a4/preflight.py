@@ -50,7 +50,7 @@ def _ensure_outside_repository(path: Path, repository: Path) -> None:
 
 def run_preflight(config_path: str, *, core_only: bool, load_model: bool, allow_low_memory: bool) -> dict[str, Any]:
     config = load_config(config_path)
-    repository = Path(config["_config_path"]).parent.parent.resolve()
+    repository = Path(config["_config_path"]).parents[2].resolve()
     runtime = config["runtime"]
     output_root = Path(runtime["output_root"]).resolve()
     spool_root = Path(runtime["gradient_spool_root"]).resolve()
@@ -237,7 +237,7 @@ def run_preflight(config_path: str, *, core_only: bool, load_model: bool, allow_
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Validate the Qwen SPF/A4 execution environment")
-    parser.add_argument("--config", default="configs/qwen25_spf_a4.yaml")
+    parser.add_argument("--config", default="configs/a4/qwen25_spf_a4.yaml")
     parser.add_argument("--core-only", action="store_true", help="skip CUDA, tokenizer, and dataset checks")
     parser.add_argument("--load-model", action="store_true", help="also load the full model and count parameters")
     parser.add_argument(

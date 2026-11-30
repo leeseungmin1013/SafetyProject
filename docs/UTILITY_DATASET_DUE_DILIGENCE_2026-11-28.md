@@ -40,7 +40,7 @@
 - **MBPP:** train↔test 동일 문제 문장 **3쌍**(train ID 704/602/872, test ID 248/217/216). 정답 코드와 테스트는 서로 다르지만 문제 문장이 같아 재학습 후 test 점수를 그대로 해석하면 안 된다. 공식 test의 해당 3개 제외 민감도와 원본 전체 점수를 병기할 것.
 - **MedMCQA:** 질문 문장만 비교하면 train↔validation **13개**, train↔test **48개**가 겹친다. 질문+네 선택지의 전체 입력은 각각 **3개**, **22개**가 겹친다. train 내부 전체 입력 중복도 **17,194행**이다. 문항 단위 de-dup 및 질문 문장 겹침 민감도 필요.
 - **Dolly:** 15,011행 중 동일 `instruction+context`를 제외한 입력은 **14,793개**다. 임의 행 분할은 동일 입력을 train/dev 양쪽에 둘 수 있다.
-- **Weather:** train↔validation / train↔test에 동일 `query+MR`가 각각 **58 / 59개**, 동일 `query+MR+주석 응답`은 **20 / 14개**다. query 단독 반복은 훨씬 많아 이를 그대로 누수 건수로 해석하지 않는다. 템플릿 일반화와 새로운 MR 일반화를 별도 평가한다.
+- **Weather (원래 예비 집계, 후속 정정 있음):** 당시 train↔validation / train↔test의 동일 `query+MR`를 **58 / 59개**로 적었지만, 고정 TreeNLG revision의 전수 ID mask를 다시 만든 결과 공식 validation/test에서 train과 동일한 정규화 `query+MR`를 가진 **평가 행 수는 52 / 50개**다. 후속 [실행 전 점검](CROSS_UTILITY_EXECUTION_READINESS_2026-11-29.md)의 ID mask와 집계 기준을 사용한다. query 단독 반복은 누수 건수로 해석하지 않으며, 새 MR 평가를 별도로 둔다.
 - **FinQA:** 보고서 ID 그룹의 train/dev/test 교집합은 **0**. 같은 일반 질문 문장(예: 비율 질문)이 다른 보고서에서 반복되므로 질문만의 일치 수는 오염 지표가 아니다.
 - **PubMedQA:** HF PQA-L 1,000 PMID 중 공식 test ID 500개가 모두 존재한다. 이 자료의 HF `train` 전체 사용은 명백한 평가 누수다.
 - **MedQuAD:** 파싱한 질문 47,441행 중 고유 정규화 질문은 **43,379개**, 답변 있는 질문은 **16,407행 / 고유 14,298개**다. 기존 GSM8K·안전 64개 질문과 exact 0건.

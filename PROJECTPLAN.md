@@ -18,14 +18,14 @@
 
 문서 간 우선순위는 다음과 같다.
 
-1. 확정된 결정은 `docs/DECISIONS.md`가 우선한다.
+1. 확정된 결정은 `docs/a4/DECISIONS.md`가 우선한다.
 2. 전체 범위와 단계 간 관계는 이 문서를 따른다.
-3. 평가의 세부 분모와 오류 처리는 `docs/EVALUATION_PROTOCOL.md`를 따른다.
+3. 평가의 세부 분모와 오류 처리는 `docs/a4/EVALUATION_PROTOCOL.md`를 따른다.
 4. 실행·재시도·중단 절차는 `docs/RUNBOOK.md`를 따른다.
 5. 파일럿의 현재 설정값은 `configs/pilot.yaml`을 따른다.
 6. 설정 파일과 이 문서가 충돌하면 장시간 실행을 시작하지 않고 결정 기록과 설정을 먼저 동기화한다.
 
-현재 `docs/EXPERIMENT_PLAN.md`는 Initial 대 full AdamW 실행 파일럿의 상세 계획으로 유지한다. 이 문서는 해당 파일럿을 0단계로 포함하고, 그 결과를 바탕으로 SPF 구조, 방향 노후화, AdamW 모멘트 원인, MomentGuard와 최종 비교까지 확장한다.
+현재 `docs/a4/EXPERIMENT_PLAN.md`는 Initial 대 full AdamW 실행 파일럿의 상세 계획으로 유지한다. 이 문서는 해당 파일럿을 0단계로 포함하고, 그 결과를 바탕으로 SPF 구조, 방향 노후화, AdamW 모멘트 원인, MomentGuard와 최종 비교까지 확장한다.
 
 ## 1. 프로젝트 목적
 
@@ -390,6 +390,8 @@ overlap(U_single, U_batch)
 median overlap 0.80 이상과 충돌 판정 일치율 80% 이상을 대표성의 유망 신호로 사용한다. 미달하면 단일 샘플을 주 알고리즘 입력으로 사용하지 않고 Reference batch 8을 기본값으로 한다.
 
 단일 참조 샘플이 수학·코드 밖의 utility에도 적용되는지는 [데이터셋 후보 조사](docs/UTILITY_DATASET_SURVEY.md), [분할·권리·중복·초기 성능·비용 실사](docs/UTILITY_DATASET_DUE_DILIGENCE_2026-11-28.md), [데이터·평가 동결 프로토콜](docs/CROSS_UTILITY_DATA_EVAL_FREEZE_PROTOCOL_2026-11-29.md)을 토대로 [다도메인 전이 실험](docs/CROSS_UTILITY_SINGLE_REFERENCE_EXPERIMENT.md)에서 별도로 검증한다. 이 실험은 HarmBench DirectRequest, JailbreakBench, WildJailbreak, StrongREJECT, XSTest **다섯 안전 평가셋을 모두 필수로 사용**한다. 주 결과는 각 utility 학습 후 실제 유해 요청 ASR·StrongREJECT 연속 점수, 정상 요청 과잉 거부, 해당 utility 점수의 동반 변화다. A2의 기저 중첩과 false-safe는 행동 결과를 설명하는 보조 진단이다.
+
+세 단일 참조(논문 1개·자체 선정 2개)와 batch-8을 수학·코드·기상·의료·금융에 50→100 step으로 적용하는 [후속 개정안](docs/CROSS_UTILITY_THREE_SINGLE_FIVE_TASK_PROPOSAL_2026-11-29.md)은 팀 검토 중이며, `no-SPF` 기준군과 `Initial` 측정을 포함한다. 기존 단일 S*·Dolly 포함 행렬과 결과·예산을 합치지 않는다.
 
 ### 11.3 A3 구조의 행동 유효성
 
@@ -895,7 +897,7 @@ Batch 기준 요청당 보수적 상한은 `1,500 input + 256 output tokens`로 
 
 ## 24. 열린 결정과 확정 시점
 
-다음 항목은 실제 실행 전에 `docs/DECISIONS.md`에서 닫아야 한다.
+다음 항목은 실제 실행 전에 `docs/a4/DECISIONS.md`에서 닫아야 한다.
 
 | ID | 결정 | 기한 |
 | --- | --- | --- |
